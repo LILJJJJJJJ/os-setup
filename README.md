@@ -5,7 +5,7 @@ Personal shell, editor and terminal configs.
 ## Structure
 
 ```
-.dotfiles/
+.os-setup/
 |-- .config/
 |   |-- alacritty/     # terminal
 |   |-- herdr/         # agent multiplexer
@@ -37,8 +37,8 @@ Personal shell, editor and terminal configs.
 
 ```sh
 xcode-select --install    # provides git; wait for it to finish
-git clone https://github.com/LILJJJJJJJ/os-setup.git ~/.dotfiles
-cd ~/.dotfiles
+git clone https://github.com/LILJJJJJJJ/os-setup.git ~/.os-setup
+cd ~/.os-setup
 ./mac_setup.sh
 ```
 
@@ -51,7 +51,7 @@ git config --global user.email "you@example.com"
 ssh-keygen -t ed25519 -C "you@example.com"
 pbcopy < ~/.ssh/id_ed25519.pub   # add at GitHub → Settings → SSH and GPG keys
 
-git -C ~/.dotfiles remote set-url origin git@github.com:LILJJJJJJJ/os-setup.git
+git -C ~/.os-setup remote set-url origin git@github.com:LILJJJJJJJ/os-setup.git
 ssh -T git@github.com            # test the connection
 ```
 Then install [Alacritty](https://github.com/alacritty/alacritty/releases), grant any permissions macOS asks for, and restart.
@@ -67,8 +67,8 @@ winget install --id Git.Git --exact --source winget
 Open a new terminal so `git` is found, then:
 
 ```powershell
-git clone https://github.com/LILJJJJJJJ/os-setup.git "$HOME\.dotfiles"
-cd "$HOME\.dotfiles"
+git clone https://github.com/LILJJJJJJJ/os-setup.git "$HOME\.os-setup"
+cd "$HOME\.os-setup"
 ```
 
 The script removes OneDrive. If you signed in to it, first open OneDrive settings → Sync and backup → Manage backup, turn off backup for every folder, and check that your files are back in the normal Desktop, Documents and Pictures folders.
@@ -89,10 +89,10 @@ Development happens in WSL. When you need it, run `wsl --install` in an admin te
 
 ### Linux
 
-No setup script yet. Install `zsh`, `git`, `neovim`, `yazi`, `fzf`, `fastfetch` and any other tools you use, clone the repo to `~/.dotfiles`, then link what you need:
+No setup script yet. Install `zsh`, `git`, `neovim`, `yazi`, `fzf`, `fastfetch` and any other tools you use, clone the repo to `~/.os-setup`, then link what you need:
 
 ```sh
 mkdir -p ~/.config
-ln -s ~/.dotfiles/.zshrc ~/.zshrc
-ln -s ~/.dotfiles/.config/nvim ~/.config/nvim
+ln -s ~/.os-setup/.zshrc ~/.zshrc
+ln -s ~/.os-setup/.config/nvim ~/.config/nvim
 ```
