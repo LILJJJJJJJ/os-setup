@@ -1,0 +1,6 @@
+# winget package IDs, one per line. Find more with: winget search <name>
+Microsoft.VisualStudioCode
+Git.Git
+Mozilla.Firefox
+Valve.Steam
+VideoLAN.VLC

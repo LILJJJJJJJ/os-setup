@@ -12,10 +12,18 @@ Personal shell, editor and terminal configs.
 |   |-- karabiner/     # key remapping (macOS)
 |   |-- nvim/          # editor
 |   +-- yazi/          # file manager
+|-- windows/           # everything for Windows 11
+|   |-- setup.ps1      # setup script: start here
+|   |-- apps.txt       # apps to install (winget)
+|   |-- bloat.txt      # apps to remove
+|   |-- preferences.ps1        # user preferences
+|   |-- admin.ps1              # system settings and Firefox policies
+|   +-- firefox-policies.json  # same policies as firefox.plist
 |-- .gitignore         # keeps app-generated files out
 |-- .zshrc             # shell config
 |-- .zprofile          # Homebrew path (macOS)
 |-- .macos             # system preferences (macOS)
+|-- firefox.plist      # Firefox policies (macOS)
 |-- Brewfile           # packages and apps (macOS)
 |-- mac_setup.sh       # setup script (macOS)
 +-- README.md
@@ -45,6 +53,33 @@ git -C ~/.dotfiles remote set-url origin git@github.com:LILJJJJJJJ/os-setup.git
 ssh -T git@github.com            # test the connection
 ```
 Then install [Alacritty](https://github.com/alacritty/alacritty/releases), grant any permissions macOS asks for, and restart.
+
+### Windows 11
+
+In a normal (not admin) terminal:
+
+```powershell
+winget install --id Git.Git --exact --source winget
+```
+
+Open a new terminal so `git` is found, then:
+
+```powershell
+git clone https://github.com/LILJJJJJJJ/os-setup.git "$HOME\.dotfiles"
+cd "$HOME\.dotfiles"
+```
+
+The script removes OneDrive. If you signed in to it, first open OneDrive settings → Sync and backup → Manage backup, turn off backup for every folder, and check that your files are back in the normal Desktop, Documents and Pictures folders.
+
+Look through `windows\apps.txt` and `windows\bloat.txt`, then run:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\windows\setup.ps1
+```
+
+Approve the admin prompts and restart.
+
+Development happens in WSL. When you need it, run `wsl --install` in an admin terminal, restart, and follow the Linux steps below inside it.
 
 ### Linux
 

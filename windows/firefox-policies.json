@@ -1,0 +1,90 @@
+{
+  "policies": {
+    "DisableTelemetry": true,
+    "DisableFirefoxStudies": true,
+    "AIControls": {
+      "Default": {
+        "Value": "blocked",
+        "Locked": true
+      }
+    },
+    "FirefoxSuggest": {
+      "WebSuggestions": false,
+      "SponsoredSuggestions": false,
+      "ImproveSuggest": false,
+      "Locked": true
+    },
+    "Permissions": {
+      "Autoplay": {
+        "Default": "block-audio-video"
+      }
+    },
+    "Homepage": {
+      "URL": "about:blank",
+      "StartPage": "none"
+    },
+    "NewTabPage": false,
+    "OverrideFirstRunPage": "",
+    "ExtensionSettings": {
+      "uBlock0@raymondhill.net": {
+        "installation_mode": "normal_installed",
+        "install_url": "https://addons.mozilla.org/firefox/downloads/latest/ublock-origin/latest.xpi"
+      }
+    },
+    "DisableFirefoxAccounts": true,
+    "IPProtectionAvailable": false,
+    "Preferences": {
+      "extensions.unifiedExtensions.button.always_visible": {
+        "Value": false,
+        "Status": "default"
+      },
+      "browser.urlbar.suggest.trending": {
+        "Value": false,
+        "Status": "default"
+      }
+    },
+    "NoDefaultBookmarks": true,
+    "Bookmarks": [
+      {
+        "Title": "YouTube",
+        "URL": "https://www.youtube.com",
+        "Placement": "toolbar"
+      },
+      {
+        "Title": "Bilibili",
+        "URL": "https://www.bilibili.com/zh-Hans",
+        "Placement": "toolbar"
+      },
+      {
+        "Title": "LeetCode",
+        "URL": "https://leetcode.com",
+        "Placement": "toolbar"
+      },
+      {
+        "Title": "GitHub",
+        "URL": "https://github.com",
+        "Placement": "toolbar"
+      },
+      {
+        "Title": "Twitch",
+        "URL": "https://www.twitch.tv",
+        "Placement": "toolbar"
+      },
+      {
+        "Title": "Douyu",
+        "URL": "https://www.douyu.com",
+        "Placement": "toolbar"
+      },
+      {
+        "Title": "Huya",
+        "URL": "https://www.huya.com",
+        "Placement": "toolbar"
+      },
+      {
+        "Title": "Gmail",
+        "URL": "https://mail.google.com",
+        "Placement": "toolbar"
+      }
+    ]
+  }
+}

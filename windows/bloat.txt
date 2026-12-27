@@ -1,0 +1,37 @@
+# Apps to remove, one per line. Put # in front of anything you want to keep.
+# Plain names are Store apps. See yours with: Get-AppxPackage | Select-Object Name
+# "winget:" lines are ordinary programs, such as antivirus trials that came with
+# the PC. See yours with: winget list
+
+7EE7776C.LinkedInforWindows
+Clipchamp.Clipchamp
+Microsoft.BingNews
+Microsoft.BingSearch
+Microsoft.BingWeather
+Microsoft.Copilot
+Microsoft.GetHelp
+Microsoft.MicrosoftOfficeHub
+Microsoft.MicrosoftSolitaireCollection
+Microsoft.OutlookForWindows
+Microsoft.PowerAutomateDesktop
+Microsoft.StartExperiencesApp
+Microsoft.Todos
+Microsoft.Windows.DevHome
+Microsoft.WindowsFeedbackHub
+MicrosoftCorporationII.MicrosoftFamily
+MicrosoftWindows.Client.WebExperience
+MSTeams
+# Phone Link
+Microsoft.YourPhone
+# Media Player
+Microsoft.ZuneMusic
+# OneDrive: turn off its folder backup first if it is on (see README)
+winget:Microsoft.OneDrive
+
+# Kept by default: remove the # to uninstall
+# Sticky Notes
+# Microsoft.MicrosoftStickyNotes
+# Quick Assist (remote help)
+# MicrosoftCorporationII.QuickAssist
+# Xbox (some games need it)
+# Microsoft.GamingApp
