@@ -12,6 +12,7 @@ Personal shell, editor and terminal configs.
 |   |-- karabiner/     # key remapping (macOS)
 |   |-- nvim/          # editor
 |   +-- yazi/          # file manager
+|-- wallpapers/        # wallpaper for every system
 |-- windows/           # everything for Windows 11
 |   |-- setup.ps1      # setup script: start here
 |   |-- apps.txt       # apps to install (winget)

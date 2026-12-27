@@ -9,6 +9,18 @@ defaults write -g AppleInterfaceStyleSwitchesAutomatically -bool false
 defaults write -g AppleAccentColor -int 6
 defaults write -g AppleHighlightColor -string "1.000000 0.749020 0.823529 Pink"
 
+# Wallpaper, on every screen
+wallpaper="$(cd "$(dirname "$0")" && pwd)/wallpapers/bliss.jpg"
+osascript -l JavaScript - "$wallpaper" <<'EOF' || echo "Could not set the wallpaper. Set it by hand: $wallpaper"
+ObjC.import('AppKit')
+function run(argv) {
+  const url = $.NSURL.fileURLWithPath(argv[0])
+  for (const screen of $.NSScreen.screens.js) {
+    if (!$.NSWorkspace.sharedWorkspace.setDesktopImageURLForScreenOptionsError(url, screen, $(), null)) throw new Error('failed')
+  }
+}
+EOF
+
 # Sound: alert volume off
 defaults write -g com.apple.sound.beep.volume -float 0
 

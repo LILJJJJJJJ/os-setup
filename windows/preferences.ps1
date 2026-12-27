@@ -13,6 +13,19 @@ $advanced = "$cv\Explorer\Advanced"
 Set-Reg "$cv\Themes\Personalize" 'AppsUseLightTheme' 1
 Set-Reg "$cv\Themes\Personalize" 'SystemUsesLightTheme' 1
 
+# Wallpaper: fill the screen
+$wallpaper = Join-Path (Split-Path $PSScriptRoot -Parent) 'wallpapers\bliss.jpg'
+Set-Reg 'HKCU:\Control Panel\Desktop' 'WallpaperStyle' '10' 'String'
+Set-Reg 'HKCU:\Control Panel\Desktop' 'TileWallpaper' '0' 'String'
+Add-Type -Namespace Setup -Name Desktop -MemberDefinition @'
+[DllImport("user32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
+public static extern bool SystemParametersInfo(uint action, uint param, string value, uint flags);
+'@
+# 20 = set wallpaper, 3 = save it and tell open programs
+if (-not [Setup.Desktop]::SystemParametersInfo(20, 0, $wallpaper, 3)) {
+    Write-Warning "Could not set the wallpaper: $wallpaper"
+}
+
 # Sound: no system sounds
 Set-ItemProperty -Path 'HKCU:\AppEvents\Schemes' -Name '(default)' -Value '.None'
 Get-Item 'HKCU:\AppEvents\Schemes\Apps\*\*\.Current' |
