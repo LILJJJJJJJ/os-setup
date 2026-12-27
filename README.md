@@ -81,9 +81,7 @@ powershell -ExecutionPolicy Bypass -File .\windows\setup.ps1
 
 Approve the admin prompts and restart.
 
-To use the Copilot key as Right Ctrl, look for the Copilot key option under Settings → Bluetooth & devices → Keyboard, or Personalization → Text input. If Right Ctrl isn't offered, install the latest Windows updates.
-
-[Kanata](https://github.com/jtroo/kanata) handles the other remaps and has a tray icon. Close it before playing games with strict anti-cheat.
+[Kanata](https://github.com/jtroo/kanata) handles the key remaps, including the Copilot key as Right Ctrl, and has a tray icon. Leave the Copilot key on its default in Windows Settings. Close it before playing games with strict anti-cheat.
 
 Development happens in WSL. When you need it, run `wsl --install` in an admin terminal, restart, and follow the Linux steps below inside it.
 
