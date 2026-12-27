@@ -30,9 +30,6 @@ try {
     Set-Reg "HKCU:\$policies\Windows\Explorer" 'DisableSearchBoxSuggestions' 1     # no web results in Start
     Set-Reg "HKLM:\$policies\Windows\DeliveryOptimization" 'DODownloadMode' 0     # don't upload updates to other PCs
 
-    # No Windows startup sound
-    Set-Reg 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Authentication\LogonUI\BootAnimation' 'DisableStartupSound' 1
-
     # Edge: don't run in the background, skip the welcome screens
     Set-Reg "HKLM:\$policies\Edge" 'StartupBoostEnabled' 0
     Set-Reg "HKLM:\$policies\Edge" 'BackgroundModeEnabled' 0
