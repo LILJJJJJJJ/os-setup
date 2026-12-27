@@ -6,12 +6,11 @@ brew "fzf"
 brew "herdr"
 # Sudoless performance monitoring for Apple Silicon processors
 brew "macmon"
-# Ambitious Vim-fork focused on extensibility and agility
-brew "neovim"
 # Extremely fast Python package installer and resolver, written in Rust
 brew "uv"
 # Blazing fast terminal file manager written in Rust, based on async I/O
 brew "yazi"
+brew "opencode"
 # Web browser
 cask "firefox"
 # Code New Roman patched with Nerd Fonts developer icons
@@ -26,3 +25,5 @@ cask "spotify"
 cask "telegram"
 # Code editor
 cask "winc"
+
+cask "ghostty"

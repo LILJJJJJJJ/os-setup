@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>EnterprisePoliciesEnabled</key> <true/>
+
+    <!-- Telemetry and studies -->
+    <key>DisableTelemetry</key> <true/>
+    <key>DisableFirefoxStudies</key> <true/>
+
+    <!-- AI features -->
+    <key>AIControls</key>
+    <dict>
+        <key>Default</key>
+        <dict>
+            <key>Value</key> <string>blocked</string>
+            <key>Locked</key> <true/>
+        </dict>
+    </dict>
+
+    <!-- Address bar suggestions -->
+    <key>FirefoxSuggest</key>
+    <dict>
+        <key>WebSuggestions</key> <false/>
+        <key>SponsoredSuggestions</key> <false/>
+        <key>ImproveSuggest</key> <false/>
+        <key>Locked</key> <true/>
+    </dict>
+
+    <!-- Block autoplay audio and video -->
+    <key>Permissions</key>
+    <dict>
+        <key>Autoplay</key>
+        <dict>
+            <key>Default</key> <string>block-audio-video</string>
+        </dict>
+    </dict>
+
+    <!-- Blank start page and new tab -->
+    <key>Homepage</key>
+    <dict>
+        <key>URL</key> <string>about:blank</string>
+        <key>StartPage</key> <string>none</string>
+    </dict>
+    <key>NewTabPage</key> <false/>
+    <key>OverrideFirstRunPage</key> <string></string>
+
+    <!-- uBlock Origin -->
+    <key>ExtensionSettings</key>
+    <dict>
+        <key>uBlock0@raymondhill.net</key>
+        <dict>
+            <key>installation_mode</key> <string>normal_installed</string>
+            <key>install_url</key> <string>https://addons.mozilla.org/firefox/downloads/latest/ublock-origin/latest.xpi</string>
+        </dict>
+    </dict>
+    <!-- No accounts or built-in VPN -->
+    <key>DisableFirefoxAccounts</key> <true/>
+    <key>IPProtectionAvailable</key> <false/>
+
+    <!-- Hide the Extensions button -->
+    <key>Preferences</key>
+    <dict>
+        <key>extensions.unifiedExtensions.button.always_visible</key>
+        <dict> <key>Value</key> <false/> <key>Status</key> <string>default</string> </dict>
+        <key>browser.urlbar.suggest.trending</key>
+        <dict> <key>Value</key> <false/> <key>Status</key> <string>default</string> </dict>
+    </dict>
+    <!-- Bookmarks -->
+    <key>NoDefaultBookmarks</key> <true/>
+    <key>Bookmarks</key>
+    <array>
+        <dict><key>Title</key><string>YouTube</string><key>URL</key><string>https://www.youtube.com</string><key>Placement</key><string>toolbar</string></dict>
+        <dict><key>Title</key><string>Bilibili</string><key>URL</key><string>https://www.bilibili.com/zh-Hans</string><key>Placement</key><string>toolbar</string></dict>
+        <dict><key>Title</key><string>LeetCode</string><key>URL</key><string>https://leetcode.com</string><key>Placement</key><string>toolbar</string></dict>
+        <dict><key>Title</key><string>GitHub</string><key>URL</key><string>https://github.com</string><key>Placement</key><string>toolbar</string></dict>
+        <dict><key>Title</key><string>Twitch</string><key>URL</key><string>https://www.twitch.tv</string><key>Placement</key><string>toolbar</string></dict>
+        <dict><key>Title</key><string>Douyu</string><key>URL</key><string>https://www.douyu.com</string><key>Placement</key><string>toolbar</string></dict>
+        <dict><key>Title</key><string>Huya</string><key>URL</key><string>https://www.huya.com</string><key>Placement</key><string>toolbar</string></dict>
+        <dict><key>Title</key><string>Gmail</string><key>URL</key><string>https://mail.google.com</string><key>Placement</key><string>toolbar</string></dict>
+    </array>
+</dict>
+</plist>

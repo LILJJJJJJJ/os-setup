@@ -1,4 +1,4 @@
-# dotfiles
+# os-setup
 
 Personal shell, editor and terminal configs.
 
@@ -27,7 +27,7 @@ Personal shell, editor and terminal configs.
 
 ```sh
 xcode-select --install    # provides git; wait for it to finish
-git clone https://github.com/<your-username>/dotfiles.git ~/.dotfiles
+git clone https://github.com/LILJJJJJJJ/os-setup.git ~/.dotfiles
 cd ~/.dotfiles
 ./mac_setup.sh
 ```
@@ -41,7 +41,7 @@ git config --global user.email "you@example.com"
 ssh-keygen -t ed25519 -C "you@example.com"
 pbcopy < ~/.ssh/id_ed25519.pub   # add at GitHub → Settings → SSH and GPG keys
 
-git -C ~/.dotfiles remote set-url origin git@github.com:<your-username>/dotfiles.git
+git -C ~/.dotfiles remote set-url origin git@github.com:LILJJJJJJJ/os-setup.git
 ssh -T git@github.com            # test the connection
 ```
 Then install [Alacritty](https://github.com/alacritty/alacritty/releases), grant any permissions macOS asks for, and restart.
