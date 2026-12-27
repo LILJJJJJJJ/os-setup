@@ -26,6 +26,29 @@ if (-not [Setup.Desktop]::SystemParametersInfo(20, 0, $wallpaper, 3)) {
     Write-Warning "Could not set the wallpaper: $wallpaper"
 }
 
+# Lock screen: same picture, instead of Windows Spotlight and its tips
+$cdm = "$cv\ContentDeliveryManager"
+foreach ($name in 'RotatingLockScreenEnabled', 'RotatingLockScreenOverlayEnabled', 'SubscribedContent-338387Enabled') {
+    Set-Reg $cdm $name 0
+}
+try {
+    Add-Type -AssemblyName System.Runtime.WindowsRuntime
+    [Windows.Storage.StorageFile, Windows.Storage, ContentType = WindowsRuntime] | Out-Null
+    [Windows.System.UserProfile.LockScreen, Windows.System.UserProfile, ContentType = WindowsRuntime] | Out-Null
+    # PowerShell can't wait for these Windows calls directly, so turn them into .NET tasks
+    $asTask = [System.WindowsRuntimeSystemExtensions].GetMethods() |
+        Where-Object { $_.Name -eq 'AsTask' -and $_.GetParameters().Count -eq 1 }
+    $forResult = $asTask | Where-Object { $_.GetParameters()[0].ParameterType.Name -eq 'IAsyncOperation`1' }
+    $forAction = $asTask | Where-Object { $_.GetParameters()[0].ParameterType.Name -eq 'IAsyncAction' }
+
+    $open = [Windows.Storage.StorageFile]::GetFileFromPathAsync($wallpaper)
+    $file = $forResult.MakeGenericMethod([Windows.Storage.StorageFile]).Invoke($null, @($open)).GetAwaiter().GetResult()
+    $set = [Windows.System.UserProfile.LockScreen]::SetImageFileAsync($file)
+    $forAction.Invoke($null, @($set)).GetAwaiter().GetResult() | Out-Null
+} catch {
+    Write-Warning "Could not set the lock screen picture: $_"
+}
+
 # Sound: no system sounds
 Set-ItemProperty -Path 'HKCU:\AppEvents\Schemes' -Name '(default)' -Value '.None'
 Get-Item 'HKCU:\AppEvents\Schemes\Apps\*\*\.Current' |
@@ -55,7 +78,6 @@ Set-Reg $advanced 'Start_IrisRecommendations' 0
 Set-Reg $advanced 'ShowSyncProviderNotifications' 0
 Set-Reg "$cv\AdvertisingInfo" 'Enabled' 0
 Set-Reg "$cv\UserProfileEngagement" 'ScoobeSystemSettingEnabled' 0
-$cdm = "$cv\ContentDeliveryManager"
 foreach ($name in 'SilentInstalledAppsEnabled', 'SystemPaneSuggestionsEnabled', 'SoftLandingEnabled',
     'SubscribedContent-310093Enabled', 'SubscribedContent-338388Enabled', 'SubscribedContent-338389Enabled',
     'SubscribedContent-338393Enabled', 'SubscribedContent-353694Enabled', 'SubscribedContent-353696Enabled') {
@@ -73,11 +95,11 @@ Set-Reg 'HKCU:\Software\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\Inp
 # Optional: remove the # to put taskbar icons on the left
 # Set-Reg $advanced 'TaskbarAl' 0
 
-# Taskbar: auto-hide. Must come just before Explorer restarts, or Explorer overwrites it.
+# Taskbar: always visible. Must come just before Explorer restarts, or Explorer overwrites it.
 $rects = "$cv\Explorer\StuckRects3"
 if (Test-Path $rects) {
     [byte[]]$settings = (Get-ItemProperty $rects).Settings
-    $settings[8] = $settings[8] -bor 1
+    $settings[8] = $settings[8] -band 0xFE   # the last bit is auto-hide
     Set-ItemProperty -Path $rects -Name 'Settings' -Value $settings
 }
 Stop-Process -Name explorer -Force -ErrorAction SilentlyContinue   # Windows starts it again
