@@ -4,3 +4,5 @@ Git.Git
 Mozilla.Firefox
 Valve.Steam
 VideoLAN.VLC
+# Key remaps (see kanata.kbd)
+jtroo.kanata_gui

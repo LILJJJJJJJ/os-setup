@@ -1,0 +1,44 @@
+;; Kanata: key remaps for Windows, based on the Karabiner setup on macOS.
+;; After editing, reload from the Kanata tray icon.
+;; Emergency exit: hold Left Ctrl + Space + Esc (the physical keys).
+
+(defcfg
+  process-unmapped-keys yes
+  ;; some keyboard layouts send a fake Left Ctrl with Right Alt: drop it
+  windows-altgr cancel-lctl-press
+)
+
+;; The keys that do nothing in the layer unless it gives them a job
+(defsrc
+  grv 1 2 3 4 5 6 7 8 9 0 - = bspc
+  tab q w e r t y u i o p [ ] \
+  a s d f g h j k l ; ' ret
+  z x c v b n m , . /
+  spc
+)
+
+(defalias
+  ;; tap = Esc, hold = Ctrl (also Ctrl as soon as another key is pressed)
+  cap (tap-hold-press 0 200 esc lctl)
+)
+
+(deflayermap (base)
+  caps @cap
+  ralt (layer-while-held personal)
+)
+
+;; Hold Right Alt. Shift, Ctrl, Alt and Win still work, so Shift + H selects text.
+(deflayermap (personal)
+  h left
+  j down
+  k up
+  l right
+  w pgup
+  s pgdn
+  a home
+  d end
+  c caps    ;; Caps Lock on/off
+  - C-M-left    ;; previous desktop (Ctrl + Win + Left)
+  = C-M-right   ;; next desktop (Ctrl + Win + Right)
+  _ XX      ;; everything else in defsrc: nothing
+)

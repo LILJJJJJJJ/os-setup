@@ -19,6 +19,7 @@ Personal shell, editor and terminal configs.
 |   |-- bloat.txt      # apps to remove
 |   |-- preferences.ps1        # user preferences
 |   |-- admin.ps1              # system settings and Firefox policies
+|   |-- kanata.kbd             # key remaps, like Karabiner
 |   +-- firefox-policies.json  # same policies as firefox.plist
 |-- .gitignore         # keeps app-generated files out
 |-- .zshrc             # shell config
@@ -79,6 +80,10 @@ powershell -ExecutionPolicy Bypass -File .\windows\setup.ps1
 ```
 
 Approve the admin prompts and restart.
+
+To use the Copilot key as Right Ctrl, look for the Copilot key option under Settings → Bluetooth & devices → Keyboard, or Personalization → Text input. If Right Ctrl isn't offered, install the latest Windows updates.
+
+[Kanata](https://github.com/jtroo/kanata) handles the other remaps and has a tray icon. Close it before playing games with strict anti-cheat.
 
 Development happens in WSL. When you need it, run `wsl --install` in an admin terminal, restart, and follow the Linux steps below inside it.
 

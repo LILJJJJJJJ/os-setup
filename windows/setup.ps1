@@ -49,7 +49,19 @@ foreach ($id in Read-List 'apps.txt') {
     if ($LASTEXITCODE -ne 0) { $failed += "install $id" }
 }
 
-# 3. Firefox policies and system settings (asks for admin)
+# 3. Kanata key remaps: start now and at every sign-in
+try {
+    $kanata = Get-ChildItem "$env:LOCALAPPDATA\Microsoft\WinGet\Packages\jtroo.kanata_gui_*" -Recurse -Filter 'kanata_windows_gui_*.exe' |
+        Select-Object -First 1
+    if (-not $kanata) { throw 'kanata not found' }
+    $link = (New-Object -ComObject WScript.Shell).CreateShortcut("$([Environment]::GetFolderPath('Startup'))\Kanata.lnk")
+    $link.TargetPath = $kanata.FullName
+    $link.Arguments = "--cfg `"$PSScriptRoot\kanata.kbd`""
+    $link.Save()
+    if (-not (Get-Process 'kanata*' -ErrorAction SilentlyContinue)) { Start-Process $link.FullName }
+} catch { $failed += "kanata: $_" }
+
+# 4. Firefox policies and system settings (asks for admin)
 $adminArgs = "-NoProfile -ExecutionPolicy Bypass -File `"$PSScriptRoot\admin.ps1`" -User `"$env:USERDOMAIN\$env:USERNAME`""
 if ($debloat) { $adminArgs += ' -Debloat' }
 try {
@@ -57,7 +69,7 @@ try {
     if ($process.ExitCode -ne 0) { $failed += 'admin steps' }
 } catch { $failed += 'admin steps (prompt declined?)' }
 
-# 4. Preferences
+# 5. Preferences
 try { & "$PSScriptRoot\preferences.ps1" } catch { $failed += "preferences: $_" }
 
 if ($failed) { Write-Warning "These did not finish:`n  $($failed -join "`n  ")" }
