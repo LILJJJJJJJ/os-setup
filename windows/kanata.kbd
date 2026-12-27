@@ -21,15 +21,19 @@
 (defalias
   ;; tap = Esc, hold = Ctrl (also Ctrl as soon as another key is pressed)
   cap (tap-hold-press 0 200 esc lctl)
+  ;; Right Ctrl, letting go of the Shift and Win that the Copilot key adds
+  cop (multi rctl (release-key lsft) (release-key lmet))
 )
 
-;; Copilot key = Right Ctrl. The key really sends Left Shift + Left Win + F23 at once.
+;; Copilot key = Right Ctrl. The key really sends Left Shift + Left Win + F23.
+;; This catches them when they arrive together; f23 in the base layer catches the rest.
 (defchordsv2
-  (lsft lmet f23) rctl 10 all-released ()
+  (lsft lmet f23) rctl 30 all-released ()
 )
 
 (deflayermap (base)
   caps @cap
+  f23 @cop
   ralt (layer-while-held personal)
 )
 
