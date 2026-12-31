@@ -28,3 +28,4 @@ cask "winc"
 
 cask "ghostty"
 cask "steam"
+cask "scroll-reverser"
