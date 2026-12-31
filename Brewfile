@@ -27,3 +27,4 @@ cask "telegram"
 cask "winc"
 
 cask "ghostty"
+cask "steam"
